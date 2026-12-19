@@ -3,9 +3,6 @@ name: Build Android APK
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'relaunch2027/extracted/DevStudio/**'
 
 permissions:
   contents: read
@@ -16,7 +13,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: relaunch2027/extracted/DevStudio
+        working-directory: extracted/DevStudio
 
     steps:
       - name: Checkout repository
@@ -31,6 +28,11 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
 
+      - name: Check project
+        run: |
+          ls -la
+          find . -maxdepth 4 -name gradlew
+
       - name: Build APK
         run: |
           chmod +x gradlew
@@ -40,5 +42,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: DevStudio-APK
-          path: relaunch2027/extracted/DevStudio/**/build/outputs/apk/debug/*.apk
+          path: extracted/DevStudio/**/build/outputs/apk/debug/*.apk
           if-no-files-found: error
