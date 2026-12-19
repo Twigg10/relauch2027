@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:transparent;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;
+  -webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,#000 78%,transparent 100%)}
+</style></head>
+<body>
+<canvas id="c"></canvas>
+<script src="assistant.js"></script>
+<script>
+var FRAME = { girl: { span: 0.46, centerY: 0.012 }, char: { span: 0.44, centerY: 0.035 }, gang: { full: true, pad: 1.04 }, skel: { span: 1.3, centerY: 0.02 } };
+var inst = null, model = null, state = 'idle', low = false;
+function load(m) {
+  m = FRAME[m] ? m : 'girl';
+  if (m === model && inst) return;
+  model = m;
+  var cv = document.getElementById('c'), fade = FRAME[m].full ? 'linear-gradient(to bottom,#000 92%,transparent 100%)' : 'linear-gradient(to bottom,#000 78%,transparent 100%)';
+  cv.style.webkitMaskImage = fade; cv.style.maskImage = fade;
+  if (inst) { inst.stopped = true; inst = null; }
+  Assistant.create(document.getElementById('c'), m + '/', FRAME[m]).then(function (a) {
+    if (model !== m) { a.stopped = true; return; }
+    inst = a; a.setState(state); a.setLow(low);
+    if (window.Android) Android.ready(m);
+  }).catch(function (e) { if (window.Android) Android.error(String(e && e.message || e)); });
+}
+function setModel(m) { load(m); }
+function setState(s) { state = s; if (inst) inst.setState(s); }
+function setLow(on) { low = !!on; if (inst) inst.setLow(low); }
+function spinStart() { if (inst) inst.spinStart(); }
+function spinBy(f) { if (inst) inst.spinBy(f); }
+function spinEnd() { if (inst) inst.spinEnd(); }
+function pause(on) { if (!inst) return; if (on) inst.stopped = true; else if (inst.stopped) { inst.stopped = false; inst.last = performance.now(); requestAnimationFrame(inst._loop); } }
+load(new URLSearchParams(location.search).get('m') || 'girl');
+</script>
+</body></html>

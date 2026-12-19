@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#07080A</color>
+    <color name="bg_center">#15171C</color>
+    <color name="card">#11141A</color>
+    <color name="border">#222831</color>
+    <color name="fg">#D7DAE0</color>
+    <color name="bright">#F2F3F5</color>
+    <color name="dim">#8B929C</color>
+    <color name="muted">#8B929C</color>
+    <color name="faint">#5E646D</color>
+    <color name="line">#14FFFFFF</color>
+    <color name="glass_fill">#0DFFFFFF</color>
+    <color name="glass_stroke">#1FFFFFFF</color>
+    <color name="accent">#7CD4FF</color>
+    <color name="green">#7CD4FF</color>
+</resources>
